@@ -1,0 +1,171 @@
+{
+  "candidate": {
+    "name": "Avinash Rout",
+    "headline": "Aspiring AI Engineer with 1 year of hands-on experience building and integrating AI-powered backend systems",
+    "location_preferences": [
+      "Ahmedabad, India",
+      "Bengaluru, India",
+      "Remote, India"
+    ],
+    "experience_summary": "Project-based hands-on engineering experience. Do not represent this as formal employment unless verified.",
+    "education": [
+      {
+        "degree": "B.Tech Computer Science and Engineering",
+        "status": "Final year",
+        "academic_record": "SGPA till now 9.3"
+      }
+    ],
+    "links": {
+      "github": "https://github.com/Avinash24R",
+      "linkedin": ""
+    },
+    "constraints": {
+      "minimum_ctc_lpa": 6,
+      "preferred_roles": [
+        "AI Engineer",
+        "LLM Engineer",
+        "AI Backend Engineer",
+        "Backend Engineer",
+        "Rust Developer"
+      ],
+      "work_modes": [
+        "On-site",
+        "Hybrid",
+        "Remote"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "name": "Python",
+      "level": "working"
+    },
+    {
+      "name": "FastAPI",
+      "level": "working"
+    },
+    {
+      "name": "Rust",
+      "level": "project experience"
+    },
+    {
+      "name": "Axum",
+      "level": "project experience"
+    },
+    {
+      "name": "PostgreSQL",
+      "level": "working"
+    },
+    {
+      "name": "Redis",
+      "level": "working"
+    },
+    {
+      "name": "Docker",
+      "level": "working"
+    },
+    {
+      "name": "LLM integration",
+      "level": "project experience"
+    },
+    {
+      "name": "RAG",
+      "level": "project experience"
+    },
+    {
+      "name": "Celery",
+      "level": "project experience"
+    },
+    {
+      "name": "JWT authentication",
+      "level": "project experience"
+    },
+    {
+      "name": "Go",
+      "level": "basic/intermediate"
+    },
+    {
+      "name": "AWS",
+      "level": "basics"
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Gateway / CostGate",
+      "url": "https://github.com/Avinash24R/AI_Gateway",
+      "stack": [
+        "Rust",
+        "Axum",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Groq",
+        "Ollama"
+      ],
+      "features": [
+        "LLM model routing",
+        "semantic caching",
+        "per-client token budgets",
+        "tenant-separated cache keys",
+        "concurrent request deduplication",
+        "cost accounting",
+        "Prometheus metrics"
+      ],
+      "metrics_note": "A previously reported 69.6% cost reduction used mock models and illustrative pricing. Do not claim it as a production benchmark without validation."
+    },
+    {
+      "name": "Dossier Copilot",
+      "url": "https://github.com/Avinash24R/Dossier_Copilot",
+      "stack": [
+        "Python",
+        "RAG",
+        "document processing"
+      ],
+      "features": [
+        "Document question answering",
+        "page-level citations",
+        "abstains when source documents do not support an answer"
+      ],
+      "metrics_note": "Previously reported evaluation results must be verified against the current repository before quoting."
+    },
+    {
+      "name": "AI Document Pipeline",
+      "url": "https://github.com/Avinash24R/AI_Doc_Pipeline",
+      "stack": [
+        "FastAPI",
+        "PostgreSQL",
+        "Celery",
+        "Redis",
+        "Ollama",
+        "Docker Compose"
+      ],
+      "features": [
+        "Asynchronous PDF processing",
+        "separate processing and notification queues",
+        "worker concurrency"
+      ],
+      "metrics_note": "Previously reported load-test figures must be re-run before being used in a resume."
+    },
+    {
+      "name": "OPTIBIDS",
+      "url": "https://github.com/BuildSphere-dev/OPTIBIDS",
+      "stack": [
+        "FastAPI",
+        "SQLModel",
+        "Docker",
+        "Ollama",
+        "JWT",
+        "RBAC"
+      ],
+      "features": [
+        "Tender and vendor workflows",
+        "document ingestion",
+        "AI-assisted scoring"
+      ],
+      "metrics_note": "Confirm personal contribution and current implementation before claiming ownership."
+    }
+  ],
+  "resume": {
+    "sample_docx_path": "data/sample_resume.docx"
+  }
+}
