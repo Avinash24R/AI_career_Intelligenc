@@ -109,7 +109,10 @@
         "tenant-separated cache keys",
         "concurrent request deduplication",
         "cost accounting",
-        "Prometheus metrics"
+        "Prometheus metrics",
+        "per-client rate limiting",
+        "asynchronous batch processing",
+        "exact response caching"
       ],
       "metrics_note": "A previously reported 69.6% cost reduction used mock models and illustrative pricing. Do not claim it as a production benchmark without validation."
     },
@@ -124,9 +127,12 @@
       "features": [
         "Document question answering",
         "page-level citations",
-        "abstains when source documents do not support an answer"
+        "abstains when source documents do not support an answer",
+        "device-scoped BM25 retrieval",
+        "checks that cited numbers appear in sources"
       ],
-      "metrics_note": "Previously reported evaluation results must be verified against the current repository before quoting."
+      "metrics_note": "Previously reported evaluation results must be verified against the current repository before quoting.",
+      "limitations": "Evaluated on fictional, templated data; treat as a prototype."
     },
     {
       "name": "AI Document Pipeline",
@@ -136,15 +142,16 @@
         "PostgreSQL",
         "Celery",
         "Redis",
-        "Ollama",
-        "Docker Compose"
+        "Docker Compose",
+        "Ollama"
       ],
       "features": [
         "Asynchronous PDF processing",
         "separate processing and notification queues",
         "worker concurrency"
       ],
-      "metrics_note": "Previously reported load-test figures must be re-run before being used in a resume."
+      "metrics_note": "Previously reported load-test figures must be re-run before being used in a resume.",
+      "limitations": "Summarization with Ollama is written but disabled in the current code; do not claim working LLM summarization."
     },
     {
       "name": "OPTIBIDS",
@@ -166,6 +173,6 @@
     }
   ],
   "resume": {
-    "sample_docx_path": "data/sample_resume.docx"
+    "sample_docx_path": "example/orginal_resume.docx"
   }
 }

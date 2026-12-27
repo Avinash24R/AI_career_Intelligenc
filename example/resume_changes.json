@@ -1,0 +1,17 @@
+{
+  "changed": [
+    {
+      "index": 4,
+      "old": "Built an LLM gateway in Rust with caching and model routing.",
+      "new": "Built an LLM gateway in Rust with semantic caching and model routing."
+    }
+  ],
+  "rejected": [],
+  "keywords_added": [
+    "semantic caching"
+  ],
+  "claims_to_verify": [
+    "Confirm semantic caching is enabled in the deployment you describe."
+  ],
+  "note": "Open the file and compare the page layout with your original before using it."
+}

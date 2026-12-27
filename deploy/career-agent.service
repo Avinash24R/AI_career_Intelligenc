@@ -1,0 +1,17 @@
+# Edit User and the two paths, then copy both files to /etc/systemd/system/.
+[Unit]
+Description=Career intelligence research run (drafts only)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/AI_career_Intelligenc
+ExecStart=/home/ubuntu/AI_career_Intelligenc/.venv/bin/python -m app.main run --location India --max-jobs 3 --max-companies 2 --new-only
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/AI_career_Intelligenc/var
+TimeoutStartSec=45min

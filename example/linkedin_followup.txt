@@ -1,0 +1,1 @@
+Thanks for connecting. My gateway project caches repeated questions per tenant and routes simple ones to a smaller model. Would 20 minutes to compare approaches be useful?

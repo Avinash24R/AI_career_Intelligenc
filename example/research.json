@@ -1,0 +1,53 @@
+{
+  "company_summary": "Fictional multi-tenant LLM support platform.",
+  "uses_llms": true,
+  "stack": [
+    "Python"
+  ],
+  "findings": [
+    {
+      "claim": "Inference cost grows with repeated questions",
+      "topic": "cost",
+      "category": "A_public_challenge",
+      "source_id": "S2",
+      "quote": "Our LLM inference bill grew quickly because many customers ask the same questions.",
+      "quote_verified": true,
+      "source_url": "https://acme.example.com/blog/llm-costs"
+    },
+    {
+      "claim": "Role asks for model routing and semantic caching",
+      "topic": "model_routing",
+      "category": "B_job_requirement",
+      "source_id": "S1",
+      "quote": "You will build model routing and semantic caching",
+      "quote_verified": true,
+      "source_url": "https://jobs.example.com/acme/llm-engineer"
+    },
+    {
+      "claim": "They have a secret outage problem",
+      "topic": "reliability",
+      "category": "C_inferred",
+      "source_id": "S1",
+      "quote": "we suffer weekly outages in production",
+      "quote_verified": false,
+      "source_url": "https://jobs.example.com/acme/llm-engineer"
+    }
+  ],
+  "missing_information": [],
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://jobs.example.com/acme/llm-engineer",
+      "title": "LLM Engineer",
+      "kind": "job",
+      "suspicious": false
+    },
+    {
+      "id": "S2",
+      "url": "https://acme.example.com/blog/llm-costs",
+      "title": "Acme Example blog: LLM costs",
+      "kind": "page",
+      "suspicious": false
+    }
+  ]
+}

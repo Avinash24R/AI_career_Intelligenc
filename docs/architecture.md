@@ -1,24 +1,38 @@
 # Architecture
 
-## Workflow
-1. **Profile Agent** extracts strengths, role queries, and constraints from the profile.
-2. **Job Discovery Agent** searches Google results through SerpAPI and extracts specific vacancy leads.
-3. **Company Research Agent** searches public company/product/engineering/job information.
-4. **Problem Analysis** records sourced public challenges separately from inferred opportunities.
-5. **Project Matching Agent** compares requirements with candidate skills and project evidence.
-6. **Outreach Agent** drafts a tailored company email and optional LinkedIn messages.
-7. **Resume Agent** rewrites content in the existing DOCX template for the highest-scoring role.
-8. **Human review** is mandatory before any application or outreach.
+## Agent responsibilities
 
-## Why LangGraph?
-The workflow is sequential and stateful. Each stage has a clear input/output contract,
-which makes it easier to test, debug, retry, and trace than one enormous prompt.
+| # | Agent | Code | Model tier | Guard in code |
+|---|---|---|---|---|
+| 1 | Candidate profile | `agents/candidate.py` | none | facts come only from `profile.json`; no links, grades or salary go to the model |
+| 2 | Job discovery | `agents/discovery.py` | fast | URL must be from search, employer named in that result; vacancy page checked |
+| 3 | Company discovery and research | `discovery.py`, `research.py` | fast | company named in the result; sources carry URLs |
+| 4 | Challenge discovery | `research.py` (same call as 3) | fast | verbatim quote required for categories A and B |
+| 5 | Matching | `agents/matching.py` | strong | invented projects/features dropped; score caps |
+| 6 | Contacts | `agents/contacts.py` | fast | only `linkedin.com/in` URLs returned by search |
+| 7 | Pitch | `agents/pitch.py` | strong | unsupported numbers flagged; note at most 300 characters |
+| 8 | Resume | `agents/resume.py` | strong | new numbers/technologies/claims rejected; contact lines never sent |
+| 9 | Strategy | `matching.classify` | none | fixed rules |
 
-## Evidence discipline
-A role description proves that a requirement was requested. It does not prove that the
-company has a specific internal defect. Use source URLs for public claims; label hypotheses.
+Agents 3 and 4 share one call so the same evidence is not sent twice.
 
-## Limitations
-Google search results are leads and can be stale. The prototype does not crawl every page,
-verify vacancy status, store history in a database, or send messages. DOCX text boxes and
-some advanced layouts may not be editable through python-docx.
+## Score
+Technical 30, AI infrastructure 25, capability 20, role 15, evidence 10. The first four are proposed by
+the model and clamped; evidence is computed from verified quotes. Caps: no verified need 45; unrelated
+needs 55; no LLM use 35; no matched feature 30. The score is a heuristic, not a hiring probability.
+
+## Data and state
+`var/career.db` (search cache 24 h, model cache 7 days, audit log of calls and decisions),
+`var/checkpoints.db` (LangGraph), `var/outputs/<run_id>/<company>/` (drafts), `var/approved/`.
+Pitch and resume replies are not cached.
+
+## Trust boundary
+Search results, pages, job posts are untrusted. The model has no tools and no secrets; replies are
+schema-validated; pages are fetched with public-address checks, connection pinning, redirect checks and a
+size limit; LinkedIn is never fetched. There is no server and no open port, so there is no API
+authentication or CORS surface.
+
+## Not built
+No web UI, no email or LinkedIn integration, no JavaScript rendering (pages that need it stay
+`unverified`), no headers/text boxes in resume editing, no GitHub repository analysis (the profile is the
+source of truth), no multi-user support.

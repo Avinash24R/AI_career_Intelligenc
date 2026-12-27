@@ -1,0 +1,9 @@
+Subject: LLM Engineer: semantic caching and routing work
+
+Hello,
+
+Your AI engineering blog says repeated customer questions push up your LLM inference bill. I'm an AI Engineer with hands-on experience building AI-powered backend systems, and I built AI Gateway, a Rust gateway with exact and semantic caching and model routing. I would like to show how it decides when a request can be answered from cache and when a small model is enough, and hear how your team approaches it. Could we set up a short technical discussion or interview?
+
+Regards,
+Avinash Rout
+https://github.com/Avinash24R/AI_Gateway

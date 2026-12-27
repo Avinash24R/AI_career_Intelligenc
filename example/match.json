@@ -1,0 +1,39 @@
+{
+  "score": 84,
+  "breakdown": {
+    "technical_alignment": 25,
+    "ai_infra_relevance": 22,
+    "capability_alignment": 17,
+    "role_compatibility": 12,
+    "evidence_quality": 8
+  },
+  "score_caps": [],
+  "company_builds": "A multi-tenant LLM support platform",
+  "team_appears_to_need": "Lower cost for repeated questions",
+  "matches": [
+    {
+      "project": "AI Gateway / CostGate",
+      "features": [
+        "semantic caching",
+        "LLM model routing"
+      ],
+      "matched_need": "cost",
+      "value_to_demonstrate": "cache and routing demo"
+    }
+  ],
+  "missing_skills": [
+    "production operations at scale"
+  ],
+  "evidence": [
+    {
+      "claim": "Inference cost grows with repeated questions",
+      "category": "A_public_challenge",
+      "source_url": "https://acme.example.com/blog/llm-costs"
+    },
+    {
+      "claim": "Role asks for model routing and semantic caching",
+      "category": "B_job_requirement",
+      "source_url": "https://jobs.example.com/acme/llm-engineer"
+    }
+  ]
+}

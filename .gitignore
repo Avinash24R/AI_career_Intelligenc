@@ -1,6 +1,11 @@
 .env
 .venv/
+.vscode/
+tmp-case/
 __pycache__/
 .pytest_cache/
+.ruff_cache/
 outputs/
+var/
 *.pyc
+data/sample_resume.docx
