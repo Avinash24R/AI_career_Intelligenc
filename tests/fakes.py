@@ -107,8 +107,16 @@ class FakeSession:
         return completion(__import__("json").dumps(answer_for(system, user)))
 
 
+def job(company, title="LLM Engineer", url=JOB_URL):
+    return {"company": company, "title": title, "location": "Remote", "url": url, "via": "Example board",
+            "posted": "3 days ago", "description": JOB_TEXT, "apply_links": []}
+
+
 class FakeSearcher:
-    def search(self, query, num=8):
+    def jobs(self, query, location="", page_token=""):
+        return [job("Indeed", "600 Llm Engineer Job Vacancies", "https://in.indeed.com/q"), job("Acme Example")], ""
+
+    def search(self, query, num=8, page=1):
         if "site:linkedin.com/in" in query:
             return [{"title": "Fictional Person - Engineering Manager - Acme Example", "url": PERSON_URL,
                      "snippet": "Engineering Manager at Acme Example"}]
@@ -120,11 +128,13 @@ def fake_fetch(url):
     if url == JOB_URL:
         return Page(url, 200, JOB_TEXT + " " * 1 + "More about the team. " * 10,
                     {"@type": "JobPosting", "datePosted": "2026-12-01"})
-    return Page(url, 200, BLOG_TEXT + " Background information. " * 10)
+    if url == BLOG_URL:
+        return Page(url, 200, BLOG_TEXT + " Background information. " * 10)
+    return Page(url, 200, f"Acme Example company page at {url}. " * 10)
 
 
 def settings(tmp_path, **extra):
-    base = dict(gateway_key="test-key-0123456789", serpapi_key="serp-test", data_dir=tmp_path,
+    base = dict(gateway_key="test-key-0123456789", search_key="serp-test", data_dir=tmp_path,
                 llm_min_interval=0.0, model_fast="small", model_strong="large")
     return Settings(**{**base, **extra})
 

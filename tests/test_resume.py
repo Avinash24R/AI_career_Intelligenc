@@ -42,3 +42,12 @@ def test_only_supported_content_changes(tmp_path, make_gateway, profile):
     sent = session.calls[0]["body"]["messages"][1]["content"]
     assert "someone@example.com" not in sent and "98765" not in sent
     assert session.calls[0]["headers"]["x-cache-mode"] == "bypass"
+
+
+def test_renamed_label_does_not_turn_the_line_bold():
+    paragraph = Document().add_paragraph()
+    paragraph.add_run("AI and LLM: ").bold = True
+    paragraph.add_run("RAG")
+    replace_paragraph_text(paragraph, "AI and ML: RAG, TensorFlow")
+    assert [r.text for r in paragraph.runs] == ["AI and ML: ", "RAG, TensorFlow"]
+    assert not paragraph.runs[1].bold

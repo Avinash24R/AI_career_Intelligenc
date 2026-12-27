@@ -1,6 +1,8 @@
-from pathlib import Path
 import json
+from pathlib import Path
+
 from docx import Document
+
 from app.llm import ask_json
 
 RESUME_PROMPT = '''
@@ -14,8 +16,7 @@ Only replace exact complete paragraph text. Keep bullets concise and evidence-ba
 '''
 
 def iter_paragraphs(container):
-    for paragraph in container.paragraphs:
-        yield paragraph
+    yield from container.paragraphs
     for table in container.tables:
         for row in table.rows:
             for cell in row.cells:

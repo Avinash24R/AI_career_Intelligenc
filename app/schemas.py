@@ -58,10 +58,18 @@ class Finding(Model):
         return value if value in Topic.__args__ else "other"
 
 
+class CompanyProject(Model):
+    name: str = Field(max_length=120)
+    summary: str = Field(default="", max_length=300)
+    source_id: str = ""
+
+
 class Research(Model):
     company_summary: str = Field(default="", max_length=800)
     uses_llms: bool = False
     stack: list[str] = Field(default_factory=list, max_length=20)
+    offerings: list[str] = Field(default_factory=list, max_length=12)
+    projects: list[CompanyProject] = Field(default_factory=list, max_length=10)
     findings: list[Finding] = Field(default_factory=list, max_length=12)
     missing_information: list[str] = Field(default_factory=list, max_length=8)
 

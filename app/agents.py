@@ -1,6 +1,9 @@
 import json
+
+from app.config import Settings
 from app.llm import ask_json
-from app.search import google_search
+from app.search import Searcher
+from app.store import Store
 
 PROFILE_PROMPT = '''
 You are a career profile analyst. Use only facts in the supplied profile.
@@ -45,6 +48,10 @@ Do not pretend to know private team problems. Return JSON:
 {"outreach_email":"","linkedin_connection_note":"","linkedin_followup_message":""}.
 LinkedIn connection note must be at most 300 characters. Invite a conversation; do not demand a job.
 '''
+
+def google_search(query: str, num: int = 8) -> list[dict]:
+    settings = Settings.from_env()
+    return Searcher(settings, Store(settings.data_dir)).search(query, num=num)
 
 def profile_agent(profile: dict) -> dict:
     return ask_json(PROFILE_PROMPT, json.dumps(profile, ensure_ascii=False))

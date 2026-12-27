@@ -8,6 +8,7 @@ import random
 import threading
 import time
 from collections import deque
+from typing import TypeVar
 
 import requests
 from pydantic import BaseModel, ValidationError
@@ -20,6 +21,9 @@ from app.store import Store
 MAX_MESSAGE_CHARS = 16_000
 MAX_OUTPUT_TOKENS = 2048
 MAX_ATTEMPTS = 4
+
+T = TypeVar("T", bound=BaseModel)
+ModelT = TypeVar("ModelT", bound=BaseModel)
 
 
 class GatewayError(RuntimeError):
@@ -56,8 +60,8 @@ class Gateway:
         self._next_start = 0.0
         self._window: deque = deque()  # (start time, estimated tokens)
 
-    def ask(self, schema: type[BaseModel], system: str, user: str, *, tier: str = "fast",
-            private: bool = False, max_tokens: int = MAX_OUTPUT_TOKENS):
+    def ask(self, schema: type[ModelT], system: str, user: str, *, tier: str = "fast",
+            private: bool = False, max_tokens: int = MAX_OUTPUT_TOKENS) -> ModelT:
         """Returns a validated `schema` instance. `private=True` (resume,
         outreach) is never cached here or in the gateway."""
         model = self.settings.model_strong if tier == "strong" else self.settings.model_fast
@@ -150,7 +154,8 @@ class Gateway:
                 retry_after = response.headers.get("retry-after")
             if attempt < MAX_ATTEMPTS - 1:
                 try:
-                    delay = min(float(retry_after), 60.0) if isinstance(retry_after, (str, int, float)) else 2 ** attempt + random.random()
+                    delay = (min(float(retry_after), 60.0) if isinstance(retry_after, (str, int, float))
+                             else 2 ** attempt + random.random())  # nosec B311
                 except (TypeError, ValueError):
                     delay = 2 ** attempt + random.random()  # nosec B311 - jitter only
                 event("gateway_retry", reason=reason, attempt=attempt + 1, delay=round(delay, 1))

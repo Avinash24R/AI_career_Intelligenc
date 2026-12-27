@@ -40,6 +40,54 @@ def write_private(path: Path, text: str) -> None:
     os.chmod(path, 0o600)
 
 
+def _link(url: str) -> str:
+    return "<" + url.replace(">", "%3E").replace("<", "%3C").replace("\n", "") + ">"
+
+
+def company_profile(row: dict) -> str:
+    """The company folder's main document. Public facts and guesses are kept apart."""
+    item, research, match = row["item"], row["research"], row["match"]
+    out = [f"# {md_safe(item['company'])}", "",
+           "> Built from public pages only. Guesses are labelled. Open the sources before you rely on them.", "",
+           "## What they do", md_safe(research.get("company_summary") or "Not found in the sources."), ""]
+    if research.get("offerings"):
+        out += [f"- {md_safe(o)}" for o in research["offerings"]] + [""]
+    if research.get("stack"):
+        out += [f"Technology mentioned: {md_safe(', '.join(research['stack']))}", ""]
+    out += ["## Current projects and products"]
+    out += [f"- **{md_safe(p['name'])}**: {md_safe(p['summary'])} {_link(p['source_url'])}"
+            for p in research.get("projects", [])] or ["- None described in the sources."]
+    out += ["", "Public pages may be old: confirm in conversation that these are still active."]
+
+    findings = research.get("findings", [])
+    stated = [f for f in findings if f["category"] in ("A_public_challenge", "B_job_requirement")
+              and f["quote_verified"]]
+    guessed = [f for f in findings if f not in stated and f["category"] != "D_insufficient"]
+    out += ["", "## Possible challenges", "", "### Stated publicly (quote checked against the source)"]
+    out += [f"- {md_safe(f['claim'])} {_link(f['source_url'])}" for f in stated] or ["- None found."]
+    out += ["", "### My guesses (not confirmed by the company)"]
+    out += [f"- {md_safe(f['claim'])} [{md_safe(f['topic'])}]" for f in guessed] or ["- None."]
+
+    out += ["", "## Openings"]
+    if item.get("title"):
+        out.append(f"- **{md_safe(item['title'])}** ({md_safe(item.get('availability', 'unverified'))}) "
+                   f"{_link(item['url'])}")
+    out += [f"- {md_safe(o['title'])}, {md_safe(o['location'])} {md_safe(o.get('posted', ''))} {_link(o['url'])}"
+            for o in row.get("openings", []) if o["url"] != item.get("url")]
+    if not item.get("title") and not row.get("openings"):
+        out.append("- No opening found on Google Jobs. Check their careers page before saying there is none.")
+
+    out += ["", "## Where my work could help", f"Fit score: {match['score']}/100 ({row['strategy']['priority']})", ""]
+    out += [f"- **{md_safe(m['project'])}** ({md_safe(', '.join(m['features']))}): "
+            f"{md_safe(m['value_to_demonstrate'])}" for m in match["matches"]] or ["- No clear match."]
+    out += ["", f"Skills I am missing: {md_safe(', '.join(match['missing_skills']) or 'none listed')}"]
+    if research.get("missing_information"):
+        out += ["", "## Not known", *[f"- {md_safe(m)}" for m in research["missing_information"]]]
+    out += ["", "## Sources", *[f"- {md_safe(s['title'] or s['kind'])} {_link(s['url'])}"
+                               for s in research.get("sources", [])]]
+    return "\n".join(out) + "\n"
+
+
 def save_run(root: Path, run_id: str, results: list[dict], errors: list, usage: dict) -> Path:
     folder = safe_folder(root, run_id)
     ranked = sorted(results, key=lambda r: r["match"]["score"], reverse=True)
@@ -51,6 +99,7 @@ def save_run(root: Path, run_id: str, results: list[dict], errors: list, usage: 
         target = safe_folder(root, run_id, slug)
         for name, data in (("job.json", item), ("research.json", research), ("match.json", match)):
             write_private(target / name, json.dumps(data, indent=2, ensure_ascii=False))
+        write_private(target / "company_profile.md", company_profile(row))
         if pitch := row.get("pitch"):
             write_private(target / "email.txt", f"Subject: {pitch['subject']}\n\n{pitch['email']}\n")
             write_private(target / "linkedin_note.txt", pitch["linkedin_note"] + "\n")

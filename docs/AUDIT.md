@@ -115,3 +115,20 @@ against 3 before, plus batched discovery and optional resume calls.
 vulnerabilities at the time of the run. An end-to-end run went through a locally built AI Gateway with real
 PostgreSQL and Redis; the model server, search and web pages were scripted. Not tested: a real LLM, live
 SerpAPI, live websites, Docker Compose, systemd, your VM and your resume.
+
+## Fixes of 27 December 2026
+
+Found in the outputs of the previous code:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Indeed / 600 LLM Engineer Job Vacancies" treated as a job | jobs extracted by a model from web results | Google Jobs structured listings, board names rejected |
+| Company picked from a listicle | no check that the page is the company's own | own-domain, aggregator and listicle checks |
+| Unrelated pages (another "BM…" firm) used as evidence | no name or domain filter | only the company's site or pages naming it |
+| Email thanked for an application never sent | prompt did not say there was no vacancy | explicit instruction, code check, one rewrite |
+| Wrong LinkedIn address | model guessed it | model links removed, signature from the profile |
+| Companies repeated | skipping was opt-in and expired | permanent list, on by default |
+| Résumé claims check printed a placeholder string | `"plan.claims_to_verify"` returned literally | real list, unsupported claims rejected |
+
+Not tested: live SearchAPI, a public search engine in the agent browser, a visible browser window,
+a real model. Tests use stand-ins; the browser was tested against a local page.

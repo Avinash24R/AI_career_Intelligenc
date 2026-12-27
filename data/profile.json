@@ -17,7 +17,7 @@
     ],
     "links": {
       "github": "https://github.com/Avinash24R",
-      "linkedin": ""
+      "linkedin": "https://linkedin.com/in/avinash-at-work"
     },
     "constraints": {
       "minimum_ctc_lpa": 6,
@@ -39,6 +39,14 @@
     {
       "name": "Python",
       "level": "working"
+    },
+    {
+      "name": "Machine Learning",
+      "level": "coursework and certification"
+    },
+    {
+      "name": "TensorFlow/Keras",
+      "level": "listed skill"
     },
     {
       "name": "FastAPI",

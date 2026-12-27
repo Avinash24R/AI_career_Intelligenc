@@ -1,0 +1,20 @@
+To: jobs@systemintegration.in
+Subject: Seeing what your AI agents spend on tokens
+
+Hi BMV team,
+
+I'm Avinash, a final-year computer science student. I'm in Ahmedabad too. I was reading about your AI HR assistant, and I liked how a router passes each question to the HR, Finance or Admin agent.
+
+I've been working on a problem that sits right next to that. I built AI Gateway, a layer between an app and the model. It shows token use and estimated cost for each client, sets daily token budgets and rate limits, answers repeated questions from a cache, and can send simple requests to a smaller model.
+
+Once a few agents are calling a model, I'd guess it gets harder to see who's spending what. That's where I think it could help your team.
+
+One honest note: it works with Groq and Ollama today. Your page mentions Gemini, so I'd need to add that connection first.
+
+Could I show you a 20 minute demo? I didn't see an AI opening on your careers page, but I'd love to know if there's room for someone like me, even as an intern. My resume is attached.
+
+Thanks,
+Avinash Rout
++91 8530085644
+LinkedIn: https://linkedin.com/in/avinash-at-work
+AI Gateway: https://github.com/Avinash24R/AI_Gateway

@@ -1,11 +1,10 @@
 import sqlite3
 import threading
 import time
+from typing import cast
 
 import pytest
 from langchain_core.runnables.config import RunnableConfig
-from typing import cast
-
 from langgraph.checkpoint.sqlite import SqliteSaver  # pyright: ignore[reportMissingImports]
 
 from app import review
@@ -18,7 +17,8 @@ INPUT = {"location": "Remote", "max_jobs": 3, "max_companies": 0, "results": [],
 
 def run(gateway, profile, **kw):
     deps = Deps(gateway, fakes.FakeSearcher(), profile, fakes.fake_fetch)
-    return build_workflow(deps, kw.get("saver")).invoke(cast(State, INPUT), cast(RunnableConfig, kw.get("config")) if kw.get("config") is not None else None)
+    config = cast(RunnableConfig, kw["config"]) if kw.get("config") else None
+    return build_workflow(deps, kw.get("saver")).invoke(cast(State, INPUT), config)
 
 
 def test_end_to_end_and_approval(tmp_path, make_gateway, profile):
@@ -31,7 +31,7 @@ def test_end_to_end_and_approval(tmp_path, make_gateway, profile):
     assert [f["category"] for f in row["research"]["findings"]] == [
         "A_public_challenge", "B_job_requirement", "C_inferred"]
     assert row["contacts"]["contacts"][0]["name"] == "Fictional Person"
-    assert "interview?\n\nRegards,\nAvinash Rout" in row["pitch"]["email"]
+    assert "interview?\n\nThanks,\nAvinash Rout" in row["pitch"]["email"]
 
     root = tmp_path / "outputs"
     folder = review.save_run(root, "run1", state["results"], state["errors"], gateway.usage)
@@ -94,8 +94,24 @@ def test_companies_run_concurrently_within_the_limit(make_gateway, profile, monk
     assert len(state["errors"]) == 6 and peak[0] == 2
 
 
-def test_new_only_skips_companies_already_analysed(make_gateway, profile):
+def test_next_run_does_not_repeat_a_company(make_gateway, profile):
     gateway, _, _ = make_gateway()
-    run(gateway, profile)
-    deps = Deps(gateway, fakes.FakeSearcher(), profile, fakes.fake_fetch, new_only=True)
-    assert build_workflow(deps).invoke(cast(State, INPUT))["results"] == []
+    assert run(gateway, profile)["results"][0]["item"]["company"] == "Acme Example"
+    again = run(gateway, profile)
+    assert again["results"] == [] and "no new companies" in again["errors"][0]
+    deps = Deps(gateway, fakes.FakeSearcher(), profile, fakes.fake_fetch, include_seen=True)
+    assert len(build_workflow(deps).invoke(cast(State, INPUT))["results"]) == 1
+
+
+def test_named_company_gets_a_folder_and_a_draft(tmp_path, make_gateway, profile):
+    gateway, _, _ = make_gateway()
+    item = {"company": "Acme Example", "title": "", "location": "India", "url": "",
+            "website": "https://acme.example.com/", "availability": "no_vacancy_found"}
+    deps = Deps(gateway, fakes.FakeSearcher(), profile, fakes.fake_fetch, force_pitch=True)
+    state = build_workflow(deps).invoke(cast(State, {**INPUT, "max_jobs": 0, "items": [item]}))
+    folder = review.save_run(tmp_path / "outputs", "run2", state["results"], state["errors"], {})
+    company = next(p for p in folder.iterdir() if p.is_dir())
+    text = (company / "company_profile.md").read_text()
+    assert "## Current projects and products" in text and "## Possible challenges" in text
+    assert "LinkedIn: https://linkedin.com/in/avinash-at-work" in (company / "email.txt").read_text()
+    assert gateway.store.is_seen("ACME Example Pvt. Ltd.")

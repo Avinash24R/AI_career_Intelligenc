@@ -61,9 +61,8 @@ def test_duplicate_jobs():
     assert len(discovery.dedupe_jobs([job, dict(job), {**job, "url": "https://b/2"}])) == 1
 
 
-def test_fake_company_is_rejected(make_gateway):
-    gateway, _, _ = make_gateway()
-    jobs = discovery.discover_jobs(gateway, fakes.FakeSearcher(), "Remote", 5, [])
+def test_job_boards_are_not_employers():
+    jobs = discovery.discover_jobs(fakes.FakeSearcher(), "Remote", 5, [])
     assert [j["company"] for j in jobs] == ["Acme Example"]
 
 
